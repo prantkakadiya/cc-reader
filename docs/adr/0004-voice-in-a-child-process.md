@@ -1,0 +1,5 @@
+# The voice runs in a child process so the graphics card can power off on battery
+
+Superseded by ADR 0006: the CPU path, battery switching and the child process were removed.
+
+On laptops running on battery, the NVIDIA GPU should be fully off, not just idle. PyTorch can free a model's GPU memory, but the CUDA context stays for the life of the process and is enough on its own to keep the card powered. So the Kokoro engine runs in a separate process, and the server process (today the speech server, ADR 0005) never imports PyTorch. When the charger is unplugged, cc-reader starts a CPU voice process (with `CUDA_VISIBLE_DEVICES` empty, so it never opens the card), swaps to it once loaded and ends the GPU process; plugging back in does the reverse. The cost is a few seconds of load on each switch, a second copy of the model in memory during it, and audio crossing a pipe; in exchange the card can reach its powered-off state while cc-reader keeps reading. Keeping the engine in-process and only emptying the cache was rejected because it cannot release the card.

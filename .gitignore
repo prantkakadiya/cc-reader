@@ -1,0 +1,21 @@
+# Environments and caches
+.venv/
+bench/.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated data must never land in the repo
+*.ogg
+*.wav
+*.onnx
+*.pt
+*.bin
+*.log
+bench/models/
+
+# Claude Code local files
+.claude/settings.local.json
+
+# Secrets
+.env

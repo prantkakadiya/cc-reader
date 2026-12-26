@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cc-reader</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔊</text></svg>">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header id="topbar">
+  <nav id="tabs" role="tablist" aria-label="Sessions"></nav>
+  <div id="conn" class="conn" title="Connection to cc-reader"></div>
+</header>
+
+<div id="layout">
+  <main id="reader" tabindex="-1" aria-live="off">
+    <div id="crumb" hidden><button id="back" type="button">← Back to main</button><span id="crumb-title"></span></div>
+    <div id="doc"></div>
+    <div id="empty" class="empty">No Claude Code sessions are running.</div>
+  </main>
+  <aside id="sidebar" aria-label="Subagents">
+    <h2>Subagents</h2>
+    <ul id="agents"></ul>
+    <p id="no-agents" class="muted">No subagents in this session.</p>
+  </aside>
+</div>
+
+<section id="logs" hidden>
+  <div class="logs-head"><strong>Logs</strong> <span class="muted">(memory only — gone when cc-reader stops)</span></div>
+  <pre id="log-lines"></pre>
+</section>
+
+<footer id="bar">
+  <div class="group">
+    <button id="btn-play" type="button" title="Pause / resume (Space)">⏯</button>
+    <button id="btn-stop" type="button" title="Stop (Esc)">⏹</button>
+    <button id="btn-latest" type="button" title="Jump to latest (L)">⏭ Latest</button>
+  </div>
+  <div class="group" role="radiogroup" aria-label="Reading mode">
+    <label><input type="radio" name="mode" value="entire"> Entire</label>
+    <label><input type="radio" name="mode" value="one"> One line</label>
+  </div>
+  <label class="group" title="Read new output automatically (F)"><input type="checkbox" id="follow"> Follow</label>
+  <div class="group" title="Speed (− / +)">
+    <button id="slower" type="button" aria-label="Slower">−</button>
+    <span id="speed">1.0×</span>
+    <button id="faster" type="button" aria-label="Faster">+</button>
+  </div>
+  <label class="group">Voice <select id="voice"></select></label>
+  <div class="group status">
+    <span id="device" class="badge"></span>
+    <span id="gpumem" class="muted"></span>
+    <span id="cache" class="muted"></span>
+    <button id="clear-cache" type="button">Clear cache</button>
+    <button id="toggle-logs" type="button">Logs</button>
+    <button id="turn-off" type="button" title="Stop cc-reader and free its memory until you run cc-reader on">Turn off</button>
+  </div>
+</footer>
+
+<div id="start" class="overlay">
+  <button id="start-btn" type="button">▶ Start listening</button>
+  <p class="muted">Your browser needs one click before it will play sound.</p>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "\"$HOME/.local/share/uv/tools/cc-reader/bin/cc-reader\" hook start", "timeout": 10 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "\"$HOME/.local/share/uv/tools/cc-reader/bin/cc-reader\" hook prompt", "timeout": 10 }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "\"$HOME/.local/share/uv/tools/cc-reader/bin/cc-reader\" hook end", "timeout": 10 }] }
+    ],
+    "Notification": [
+      { "hooks": [{ "type": "command", "command": "\"$HOME/.local/share/uv/tools/cc-reader/bin/cc-reader\" hook permission", "timeout": 10 }] }
+    ]
+  }
+}

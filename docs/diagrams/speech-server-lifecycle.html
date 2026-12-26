@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Speech server&#x27;s life</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    /* The SVG keeps its readable width (min-width == viewBox width); this
+       wrapper lets a narrow screen scroll the diagram instead of the page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">State machine · cc-speech</p>
+    <h1>The Speech server&#x27;s life</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="speech-server-lifecycle-title speech-server-lifecycle-desc">
+        <title id="speech-server-lifecycle-title">Speech server lifecycle</title>
+        <desc id="speech-server-lifecycle-desc">The Speech server starts on any client request, loads Kokoro onto the NVIDIA GPU and is then ready; it stops after 10 idle minutes without a working Clip, on /v1/stop such as cc-reader off, or at once when the GPU fails mid-speech, and without an NVIDIA GPU it reports an error and stops after the idle period.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect x="480" y="96" width="680" height="384" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+        <rect x="492" y="100" width="180" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="582" y="109" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">PROCESS RUNNING · 127.0.0.1:8766</text>
+        <circle cx="72" cy="192" r="6" fill="#2d3142"/>
+        <line x1="78" y1="192" x2="120" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="320" y1="184" x2="520" y2="184" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="376" y="166" width="88" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="420" y="175" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLIENT REQUEST</text>
+        <line x1="720" y1="184" x2="920" y2="184" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <rect x="782" y="166" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="820" y="175" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL ON GPU</text>
+        <line x1="620" y1="232" x2="620" y2="376" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="628" y="336" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="670" y="345" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO NVIDIA GPU</text>
+        <path d="M1040,152 L1040,136 Q1040,128 1048,128 L1072,128 Q1080,128 1080,136 L1080,152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="1022" y="108" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1060" y="117" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SPEECH WORKS</text>
+        <path d="M980,152 L980,80 Q980,72 972,72 L228,72 Q220,72 220,80 L220,152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="564" y="54" width="72" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="600" y="63" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IDLE 10 MIN</text>
+        <path d="M988,232 L988,288 Q988,296 980,296 L628,296 a8,8 0 0,0 -16,0 L278,296 Q270,296 270,288 L270,232" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="776" y="278" width="88" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="820" y="287" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">/V1/STOP · OFF</text>
+        <path d="M1052,232 L1052,528 Q1052,536 1044,536 L178,536 Q170,536 170,528 L170,232" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="774" y="518" width="92" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="820" y="527" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GPU FAILS · 503</text>
+        <path d="M520,416 L228,416 Q220,416 220,408 L220,232" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="342" y="398" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="380" y="407" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IDLE OR STOP</text>
+        <g>
+          <rect x="120" y="152" width="200" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="120" y="152" width="200" height="80" rx="8" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <text x="220" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Not running</text>
+          <text x="220" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">no process holds the GPU</text>
+          <text x="220" y="217" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">any client starts it</text>
+        </g>
+        <g>
+          <rect x="520" y="152" width="200" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="520" y="152" width="200" height="80" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="620" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Loading model</text>
+          <text x="620" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Kokoro onto the NVIDIA GPU</text>
+          <text x="620" y="217" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">requests wait</text>
+        </g>
+        <g>
+          <rect x="920" y="152" width="200" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="920" y="152" width="200" height="80" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <text x="1020" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ready</text>
+          <text x="1020" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">speaks Clips · Clip cache</text>
+          <text x="1020" y="217" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">a working Clip resets idle</text>
+        </g>
+        <g>
+          <rect x="520" y="376" width="200" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="520" y="376" width="200" height="80" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="620" y="412" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Error</text>
+          <text x="620" y="428" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">no NVIDIA GPU found</text>
+          <text x="620" y="441" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">503 with the reason</text>
+        </g>
+        <text x="40" y="592" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="start">There is no CPU mode: without an NVIDIA GPU the</text>
+<text x="40" y="610" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="start">Speech server says why instead of falling back.</text>
+        <text x="1240" y="592" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">cc-reader off stops it and tells SpeechLink never to</text>
+<text x="1240" y="610" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">start it again; other apps still can.</text>
+        <line x1="40" y1="640" x2="1240" y2="640" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="40" y="664" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<circle cx="126" cy="661" r="6" fill="#2d3142"/>
+<text x="140" y="664" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">START</text>
+<rect x="196" y="655" width="20" height="12" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="224" y="664" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">STOPPED</text>
+<rect x="292" y="655" width="20" height="12" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="320" y="664" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">STATE</text>
+<rect x="376" y="655" width="20" height="12" rx="4" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="404" y="664" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">FOCAL STATE</text>
+<line x1="496" y1="661" x2="524" y2="661" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="532" y="664" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">TRANSITION</text>
+<line x1="616" y1="661" x2="644" y2="661" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<text x="652" y="664" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">HAPPY PATH</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

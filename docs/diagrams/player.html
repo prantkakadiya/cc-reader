@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What the Player plays next</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">State machine · cc-reader</p>
+    <h1>What the Player plays next</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="player-title player-desc">
+        <title id="player-title">Browser Player playback states</title>
+        <desc id="player-desc">The browser Player starts after one click, follows new output as Live playback when Follow is on, moves to another Session only after the current Line ends, and plays anything clicked as Chosen playback to its end, stopping after one Line in One-line mode or continuing in Entire mode.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect x="80" y="224" width="1136" height="200" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+        <rect x="92" y="228" width="196" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="190" y="237" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">PLAYING · SPACE PAUSES AND RESUMES</text>
+        <line x1="66" y1="116" x2="96" y2="116" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <circle cx="60" cy="116" r="6" fill="#2d3142"/>
+        <line x1="296" y1="116" x2="496" y2="116" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="576" y1="152" x2="576" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="616" y1="312" x2="616" y2="152" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M696,104 L1012,104 Q1020,104 1020,112 L1020,312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M940,312 L940,136 Q940,128 932,128 L696,128" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M1080,336 L1104,336 Q1112,336 1112,344 L1112,360 Q1112,368 1104,368 L1080,368" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="860" y1="360" x2="696" y2="360" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="496" y1="336" x2="340" y2="336" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="340" y1="368" x2="496" y2="368" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="536" y1="224" x2="536" y2="152" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="362" y="98" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="396" y="107" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">START CLICK</text>
+        <rect x="480" y="252" width="92" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="526" y="261" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NEW · FOLLOW ON</text>
+        <rect x="624" y="252" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="656" y="261" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FOLLOW OFF</text>
+        <rect x="766" y="86" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="800" y="95" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLICK · ANY</text>
+        <rect x="756" y="134" width="88" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="800" y="143" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ONE LINE · END</text>
+        <rect x="1120" y="346" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1160" y="355" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NEXT [ENTIRE]</text>
+        <rect x="746" y="366" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="778" y="375" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CATCHES UP</text>
+        <rect x="378" y="318" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="418" y="327" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OTHER SESSION</text>
+        <rect x="386" y="374" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="418" y="383" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SWITCH TAB</text>
+        <rect x="464" y="180" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="496" y="189" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ESC · STOP</text>
+        <g>
+          <rect x="96" y="80" width="200" height="72" rx="8" fill="#f5f5f5"/>
+          <rect x="96" y="80" width="200" height="72" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="196" y="113" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Not started</text>
+          <text x="196" y="129" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">one click allows sound</text>
+        </g>
+        <g>
+          <rect x="496" y="80" width="200" height="72" rx="8" fill="#f5f5f5"/>
+          <rect x="496" y="80" width="200" height="72" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="596" y="113" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Idle</text>
+          <text x="596" y="129" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">nothing playing</text>
+        </g>
+        <g>
+          <rect x="120" y="312" width="220" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="120" y="312" width="220" height="80" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <text x="230" y="342" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Switch pending</text>
+          <text x="230" y="358" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">another Session spoke</text>
+          <text x="230" y="371" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">this Line finishes first</text>
+        </g>
+        <g>
+          <rect x="496" y="312" width="200" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="496" y="312" width="200" height="80" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="596" y="342" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Live playback</text>
+          <text x="596" y="358" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">reads new output</text>
+          <text x="596" y="371" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">L jumps here</text>
+        </g>
+        <g>
+          <rect x="860" y="312" width="220" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="860" y="312" width="220" height="80" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <text x="970" y="342" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Chosen playback</text>
+          <text x="970" y="358" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">a clicked Line, word,</text>
+          <text x="970" y="371" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">table or Subagent run</text>
+        </g>
+        <text x="80" y="460" fill="#2d3142" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">FOLLOW</text>
+        <text x="152" y="460" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">On: new Lines play as they arrive.  Off: they are shown but stay silent until clicked.</text>
+        <text x="80" y="480" fill="#2d3142" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MODE</text>
+        <text x="152" y="480" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Entire: a click keeps reading Line after Line, on into new output.  One line: it stops after the clicked Line.</text>
+        <text x="80" y="524" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="start">Every move out of a playing state waits for the current</text>
+        <text x="80" y="542" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="start">Line to end, except a click, Esc or Space.</text>
+        <text x="1216" y="524" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">New output never moves Chosen playback:</text>
+        <text x="1216" y="542" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">it plays to its end.</text>
+        <line x1="40" y1="568" x2="1240" y2="568" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="592" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="120" y="583" width="20" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="148" y="592" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">STATE</text>
+        <rect x="212" y="583" width="20" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="240" y="592" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">FOCAL STATE</text>
+        <line x1="340" y1="589" x2="368" y2="589" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="376" y="592" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">EVENT [GUARD]</text>
+        <circle cx="496" cy="589" r="5" fill="#2d3142"/>
+        <text x="508" y="592" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">PAGE OPENED</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

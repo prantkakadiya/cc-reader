@@ -1,0 +1,10 @@
+# Copy to ~/.config/cc-reader/config.toml and edit. Every key is optional.
+
+# port = 8765
+# voice = "af_heart"
+# shutdown_grace_seconds = 60
+
+# Where the Speech server (cc-speech) listens. Empty means its own default:
+# $CC_SPEECH_URL, else http://127.0.0.1:$CC_SPEECH_PORT, else http://127.0.0.1:8766.
+# Its cache size, cache age and idle stop are cc-speech settings: see packages/cc-speech/README.md.
+# speech_url = ""
